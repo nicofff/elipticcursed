@@ -16,11 +16,11 @@
   <header>
     <span class="mark" aria-hidden="true"></span>
     <h1>ellipticcursed<span class="tld">.dev</span></h1>
-    <p class="lede">The NSA now tells national security systems to move off Ed25519, P&#8209;256 and nearly every other elliptic curve. Ed25519 is the default SSH key for most developers. <a href="why.html">What happened?</a></p>
+    <p class="lede">The NSA now tells national security systems to move off Ed25519, P&#8209;256 and nearly every other elliptic curve. Ed25519 is the default SSH key for most developers.</p>
   </header>
 
   <form id="form" autocomplete="off">
-    <label for="user" class="sr-only">GitHub username</label>
+    <label for="user" class="cta">Check your GitHub user</label>
     <div class="field">
       <span class="prefix">github.com/</span>
       <input id="user" name="u" placeholder="username" required pattern="@?[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}" spellcheck="false" autocapitalize="off" aria-describedby="hint">
@@ -58,6 +58,8 @@
       <li><strong>Signing keys matter most.</strong> A broken auth key lets someone log in as you from then on. A broken signing key lets someone forge signatures on any commit, past or future. Rotate GPG keys to RSA&#8209;4096 or ECC P&#8209;384 (<code>gpg --full-generate-key</code>), and SSH signing keys the same way as auth keys.</li>
       <li><strong>Check back.</strong> The attack hasn't been published. If it turns out to reach P&#8209;384 or RSA as well, this advice will change.</li>
     </ul>
+
+    <p><a href="why.html">Background: what happened, and why this site exists →</a></p>
   </section>
 
   <footer>

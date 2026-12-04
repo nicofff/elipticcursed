@@ -46,7 +46,7 @@ a:hover { color: var(--cursed); }
 }
 
 /* ---- header ---- */
-header { margin-bottom: 3rem; }
+header { margin-bottom: 2.5rem; }
 .mark {
   display: block;
   width: 72px; height: 72px;
@@ -67,6 +67,7 @@ h1 .tld { color: var(--muted); font-weight: 400; }
 
 /* ---- form ---- */
 form { margin-bottom: 0.75rem; }
+.cta { display: block; font-weight: 650; font-size: 1.1rem; cursor: text; }
 .field {
   display: flex;
   align-items: baseline;
@@ -85,7 +86,7 @@ input {
   border: 0;
   outline: none;
 }
-input::placeholder { color: var(--rule); }
+input::placeholder { color: var(--muted); opacity: 1; }
 button {
   padding: 0.5rem 0 0.5rem 1rem;
   font: 600 1rem/1 var(--mono);
