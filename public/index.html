@@ -24,6 +24,7 @@
     <input id="user" name="u" placeholder="username" required pattern="[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}" spellcheck="false" autocapitalize="off">
     <button type="submit">Check</button>
   </form>
+  <p class="how">Enter a GitHub username and this page fetches the public SSH and GPG keys GitHub publishes for that account, works out each key's algorithm and size, and rates it against the NSA's list. It runs entirely in your browser.</p>
 
   <section id="result" aria-live="polite" hidden>
     <div id="verdict" class="verdict"></div>
@@ -63,6 +64,10 @@
     <h2>Privacy</h2>
     <p>Your browser talks directly to the public <a href="https://docs.github.com/en/rest/users/keys">GitHub API</a>. This site has no backend, stores nothing and sees nothing. GitHub allows 60 unauthenticated requests per hour per IP; each check uses 3.</p>
   </section>
+
+  <footer>
+    <a href="https://github.com/nicofff/elipticcursed">Source on GitHub</a>
+  </footer>
 </main>
 </body>
 </html>
