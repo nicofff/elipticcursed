@@ -25,8 +25,16 @@
     <p>Nobody has said publicly what was found. Mozilla understands it to be a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem, one that may now be within reach of well-resourced state actors. In other words: someone found a way to shave enough bits of security off these curves that a nation state can afford to break them. CISA says the advances "do not present an immediate and widespread threat" (<a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">via Schneier</a>).</p>
     <p>This site assumes the conservative reading: if P&#8209;256 is being retired this fast, every 256-bit curve should be treated as suspect. If you're not a likely nation-state target, you're not in immediate danger. But keys tend to outlive the threat models they were made under, and attacks only get cheaper.</p>
 
-    <h2>Privacy</h2>
-    <p>Your browser talks directly to the public <a href="https://docs.github.com/en/rest/users/keys">GitHub API</a>. This site has no backend, stores nothing and sees nothing. GitHub allows 60 unauthenticated requests per hour per IP; each check uses 3.</p>
+    <h2 id="privacy">Is this harvesting my data?</h2>
+    <p>No. Public keys are public by design. GitHub publishes them for every account so servers can let you log in and so others can verify your signed commits, and anyone can read them without logging in. Here are mine, from the same three <a href="https://docs.github.com/en/rest/users/keys">GitHub API</a> endpoints this page reads:</p>
+    <ul>
+      <li>SSH auth keys: <a href="https://api.github.com/users/nicofff/keys">api.github.com/users/nicofff/keys</a> (or the plain-text <a href="https://github.com/nicofff.keys">github.com/nicofff.keys</a>)</li>
+      <li>SSH signing keys: <a href="https://api.github.com/users/nicofff/ssh_signing_keys">api.github.com/users/nicofff/ssh_signing_keys</a></li>
+      <li>GPG keys: <a href="https://api.github.com/users/nicofff/gpg_keys">api.github.com/users/nicofff/gpg_keys</a></li>
+    </ul>
+    <p>The check runs in your browser. It calls GitHub's API directly, and the username you type is never sent to this site. There's nothing to send it to: the site is a handful of static files with no server code. You can confirm that in your browser's network tab, or <a href="https://github.com/nicofff/elipticcursed">read the source</a>.</p>
+    <p>A public key on its own doesn't let anyone log in or sign as you; that takes the private key, which never leaves your machine. The worry behind this site is that for the flagged curves, a well-funded attacker may be able to work out the private key from the public one. That's true whether or not you ever use this page.</p>
+    <p>GitHub allows 60 anonymous API requests per hour per IP address, and each check uses 3.</p>
   </section>
 
   <footer>
