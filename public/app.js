@@ -7,8 +7,10 @@ const form = document.getElementById("form");
 const input = document.getElementById("user");
 const result = document.getElementById("result");
 const verdictEl = document.getElementById("verdict");
+const iconEl = document.getElementById("icon");
 const tbody = document.querySelector("#keys tbody");
 const table = document.getElementById("keys");
+const guide = document.getElementById("guide");
 
 const PILL = {
   [LEVEL.CURSED]: "cursed",
@@ -91,14 +93,45 @@ function renderVerdict(user, items) {
   showVerdict(v, headline, detail);
 }
 
+const ICON_PATHS = {
+  bad: ["M18 6 6 18", "M6 6l12 12"],
+  warn: ["M12 8v5", "M12 17h.01"],
+  ok: ["M20 6 9 17l-5-5"],
+};
+const STATE = { cursed: "bad", weak: "warn", clock: "ok", empty: "ok", error: "warn", loading: "" };
+
+function icon(state) {
+  if (state === "") {
+    const s = document.createElement("div");
+    s.className = "spinner";
+    return s;
+  }
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  for (const [k, v] of Object.entries({
+    viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "3",
+    "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true",
+  })) svg.setAttribute(k, v);
+  for (const d of ICON_PATHS[state]) {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", d);
+    svg.append(p);
+  }
+  return svg;
+}
+
 function showVerdict(kind, headline, detail) {
-  const h = document.createElement("p");
-  h.className = "headline";
+  const state = STATE[kind];
+  const h = document.createElement("h2");
   h.textContent = headline;
   const d = document.createElement("p");
   d.textContent = detail;
-  verdictEl.className = `verdict ${kind}`;
   verdictEl.replaceChildren(h, d);
+  iconEl.replaceChildren(icon(state));
+  result.className = `result ${state}`;
+  // Re-trigger the entry animation on each new result.
+  result.hidden = true;
+  void result.offsetWidth;
   result.hidden = false;
 }
 
@@ -122,10 +155,12 @@ async function check(user) {
   form.querySelector("button").disabled = true;
   showVerdict("loading", "Checking…", `Fetching public keys for @${user}`);
   table.hidden = true;
+  guide.hidden = true;
   try {
     const items = await collect(user);
     renderVerdict(user, items);
     renderTable(items);
+    guide.hidden = items.length === 0;
   } catch (e) {
     const msg = {
       notfound: ["No such user.", `GitHub has no account named @${user}.`],
