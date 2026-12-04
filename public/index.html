@@ -7,61 +7,61 @@
 <meta name="description" content="The NSA just flagged Ed25519, P-256 and most other elliptic curves. Check whether the SSH and GPG keys on a GitHub account use them.">
 <meta property="og:title" content="elipticcursed">
 <meta property="og:description" content="The NSA just flagged Ed25519 and P-256. Are your GitHub keys cursed?">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%91%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="curve.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
 <main>
   <header>
+    <span class="mark" aria-hidden="true"></span>
     <h1>elipticcursed<span class="tld">.dev</span></h1>
-    <p class="lede">The NSA now tells national security systems to move off Ed25519, P-256 and nearly every other elliptic curve. Ed25519 is the default SSH key for most developers. <a href="why.html">What happened?</a></p>
+    <p class="lede">The NSA now tells national security systems to move off Ed25519, P&#8209;256 and nearly every other elliptic curve. Ed25519 is the default SSH key for most developers. <a href="why.html">What happened?</a></p>
   </header>
 
-  <div class="card">
-    <form id="form" autocomplete="off">
-      <label for="user" class="sr-only">GitHub username</label>
-      <div class="input-row">
-        <input id="user" name="u" placeholder="github username" required pattern="@?[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}" spellcheck="false" autocapitalize="off" aria-describedby="hint">
-        <button type="submit">Check</button>
-      </div>
-      <p class="hint" id="hint">Fetches the public SSH and GPG keys GitHub publishes for that account and rates each one against the NSA's list. Runs entirely in your browser.</p>
-    </form>
+  <form id="form" autocomplete="off">
+    <label for="user" class="sr-only">GitHub username</label>
+    <div class="field">
+      <span class="prefix">github.com/</span>
+      <input id="user" name="u" placeholder="username" required pattern="@?[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}" spellcheck="false" autocapitalize="off" aria-describedby="hint">
+      <button type="submit">check →</button>
+    </div>
+  </form>
+  <p class="hint" id="hint">Reads the public SSH and GPG keys GitHub publishes for an account and rates each one against the NSA's list. Runs entirely in your browser.</p>
 
-    <section id="result" class="result" aria-live="polite" hidden>
-      <div class="verdict">
-        <div class="icon" id="icon"></div>
-        <div class="verdict-text" id="verdict"></div>
-      </div>
-      <table id="keys" hidden>
-        <thead><tr><th>Where</th><th>Key</th><th>Identifier</th><th>Risk</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </section>
-  </div>
+  <section id="result" class="result" aria-live="polite" hidden>
+    <div class="verdict">
+      <span class="glyph" id="glyph" aria-hidden="true"></span>
+      <div class="verdict-text" id="verdict"></div>
+    </div>
+    <table id="keys" hidden>
+      <thead><tr><th>where</th><th>key</th><th>id</th><th>risk</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
 
-  <section id="guide" class="card explainer" hidden>
+  <section id="guide" class="prose" hidden>
     <h2>What the ratings mean</h2>
     <dl>
-      <dt><span class="pill cursed">cursed</span></dt>
-      <dd>Named in the NSA advisory: Ed25519, ECDSA P-256, Curve25519, secp256k1, brainpool and every other curve except P-384 and P-521.</dd>
-      <dt><span class="pill weak">below minimum</span></dt>
+      <dt><span class="tag cursed">cursed</span></dt>
+      <dd>Named in the NSA advisory: Ed25519, ECDSA P&#8209;256, Curve25519, secp256k1, brainpool and every other curve except P&#8209;384 and P&#8209;521.</dd>
+      <dt><span class="tag weak">below minimum</span></dt>
       <dd>Not named, but under the CNSA 1.0 floor the advisory points to: RSA under 3072 bits, and DSA.</dd>
-      <dt><span class="pill clock">not flagged</span></dt>
-      <dd>RSA 3072+, ECDSA P-384 and P-521. Their larger parameters leave more margin if an attack shaves bits off.</dd>
+      <dt><span class="tag clock">not flagged</span></dt>
+      <dd>RSA 3072+, ECDSA P&#8209;384 and P&#8209;521. Their larger parameters leave more margin if an attack shaves bits off.</dd>
     </dl>
 
     <h2>What you can do</h2>
     <ul>
       <li><strong>Prune.</strong> Delete keys you no longer use from <a href="https://github.com/settings/keys">github.com/settings/keys</a>.</li>
-      <li><strong>Replace cursed and below-minimum SSH keys.</strong> GitHub accepts ECDSA P-384 and RSA today: <code>ssh-keygen -t ecdsa -b 384</code> or <code>ssh-keygen -t rsa -b 4096</code>. Hardware security keys (<code>sk-</code> keys) only come in Ed25519 and P-256, so there's no unflagged option for them yet.</li>
-      <li><strong>Signing keys matter most.</strong> A broken auth key lets someone log in as you from then on. A broken signing key lets someone forge signatures on any commit, past or future. Rotate GPG keys to RSA-4096 or ECC P-384 (<code>gpg --full-generate-key</code>), and SSH signing keys the same way as auth keys.</li>
-      <li><strong>Check back.</strong> The attack hasn't been published. If it turns out to reach P-384 or RSA as well, this advice will change.</li>
+      <li><strong>Replace cursed and below-minimum SSH keys.</strong> GitHub accepts ECDSA P&#8209;384 and RSA today: <code>ssh-keygen -t ecdsa -b 384</code> or <code>ssh-keygen -t rsa -b 4096</code>. Hardware security keys (<code>sk-</code> keys) only come in Ed25519 and P&#8209;256, so there's no unflagged option for them yet.</li>
+      <li><strong>Signing keys matter most.</strong> A broken auth key lets someone log in as you from then on. A broken signing key lets someone forge signatures on any commit, past or future. Rotate GPG keys to RSA&#8209;4096 or ECC P&#8209;384 (<code>gpg --full-generate-key</code>), and SSH signing keys the same way as auth keys.</li>
+      <li><strong>Check back.</strong> The attack hasn't been published. If it turns out to reach P&#8209;384 or RSA as well, this advice will change.</li>
     </ul>
   </section>
 
   <footer>
-    <a href="why.html">What happened</a> · <a href="https://github.com/nicofff/elipticcursed">Source on GitHub</a>
+    <a href="why.html">what happened</a> · <a href="https://github.com/nicofff/elipticcursed">source</a>
   </footer>
 </main>
 </body>

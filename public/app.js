@@ -7,12 +7,12 @@ const form = document.getElementById("form");
 const input = document.getElementById("user");
 const result = document.getElementById("result");
 const verdictEl = document.getElementById("verdict");
-const iconEl = document.getElementById("icon");
+const glyphEl = document.getElementById("glyph");
 const tbody = document.querySelector("#keys tbody");
 const table = document.getElementById("keys");
 const guide = document.getElementById("guide");
 
-const PILL = {
+const TAG = {
   [LEVEL.CURSED]: "cursed",
   [LEVEL.CLOCK]: "not flagged",
   [LEVEL.WEAK]: "below minimum",
@@ -93,32 +93,8 @@ function renderVerdict(user, items) {
   showVerdict(v, headline, detail);
 }
 
-const ICON_PATHS = {
-  bad: ["M18 6 6 18", "M6 6l12 12"],
-  warn: ["M12 8v5", "M12 17h.01"],
-  ok: ["M20 6 9 17l-5-5"],
-};
-const STATE = { cursed: "bad", weak: "warn", clock: "ok", empty: "ok", error: "warn", loading: "" };
-
-function icon(state) {
-  if (state === "") {
-    const s = document.createElement("div");
-    s.className = "spinner";
-    return s;
-  }
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg");
-  for (const [k, v] of Object.entries({
-    viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "3",
-    "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true",
-  })) svg.setAttribute(k, v);
-  for (const d of ICON_PATHS[state]) {
-    const p = document.createElementNS(NS, "path");
-    p.setAttribute("d", d);
-    svg.append(p);
-  }
-  return svg;
-}
+const STATE = { cursed: "bad", weak: "warn", clock: "ok", empty: "ok", error: "warn", loading: "loading" };
+const GLYPH = { bad: "×", warn: "!", ok: "✓", loading: "_" };
 
 function showVerdict(kind, headline, detail) {
   const state = STATE[kind];
@@ -127,7 +103,7 @@ function showVerdict(kind, headline, detail) {
   const d = document.createElement("p");
   d.textContent = detail;
   verdictEl.replaceChildren(h, d);
-  iconEl.replaceChildren(icon(state));
+  glyphEl.textContent = GLYPH[state];
   result.className = `result ${state}`;
   // Re-trigger the entry animation on each new result.
   result.hidden = true;
@@ -140,11 +116,11 @@ function renderTable(items) {
     ...items.map((i) => {
       const tr = document.createElement("tr");
       const risk = td("");
-      const pill = document.createElement("span");
-      pill.className = `pill ${i.level}`;
-      pill.textContent = PILL[i.level];
-      risk.append(pill);
-      tr.append(td(i.where), td(i.label), td(i.id, "mono"), risk);
+      const tag = document.createElement("span");
+      tag.className = `tag ${i.level}`;
+      tag.textContent = TAG[i.level];
+      risk.append(tag);
+      tr.append(td(i.where), td(i.label), td(i.id, "id"), risk);
       return tr;
     }),
   );
