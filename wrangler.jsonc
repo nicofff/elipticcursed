@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elipticcursed",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    { "pattern": "elipticcursed.dev", "custom_domain": true },
+    { "pattern": "ellipticcursed.dev", "custom_domain": true }
+  ]
+}
